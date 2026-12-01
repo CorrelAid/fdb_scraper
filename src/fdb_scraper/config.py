@@ -136,6 +136,7 @@ LICENCE_URI = "http://dcat-ap.de/def/licenses/cc-by-nd/4.0"
 # so a prefix declared in a document and a namespace a builder wrote triples in
 # cannot be two different URIs.
 NAMESPACES = {
+    "adms": "http://www.w3.org/ns/adms#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dcatap": "http://data.europa.eu/r5r/",
     "dcatapde": "http://dcat-ap.de/def/dcatde/",
@@ -399,7 +400,8 @@ AUTHORITY_CODES = {
     "language": "DEU",
     "access_right": "PUBLIC",
     "frequency": "WEEKLY",
-    "availability": "AVAILABLE",
+    "availability": "STABLE",
+    "distribution_status": "COMPLETED",
     "themes": ("ECON", "GOVE"),
 }
 

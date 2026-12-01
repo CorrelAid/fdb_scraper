@@ -57,7 +57,7 @@
     ],
     "http://data.europa.eu/r5r/availability": [
       {
-        "@id": "http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE"
+        "@id": "http://publications.europa.eu/resource/authority/planned-availability/STABLE"
       }
     ],
     "http://dcat-ap.de/def/dcatde/politicalGeocodingLevelURI": [
@@ -216,7 +216,7 @@
     ],
     "http://data.europa.eu/r5r/availability": [
       {
-        "@id": "http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE"
+        "@id": "http://publications.europa.eu/resource/authority/planned-availability/STABLE"
       }
     ],
     "http://dcat-ap.de/def/dcatde/licenseAttributionByText": [
@@ -256,6 +256,11 @@
       {
         "@language": "de",
         "@value": "Förderprogramme als CSV-Datei"
+      }
+    ],
+    "http://www.w3.org/ns/adms#status": [
+      {
+        "@id": "http://publications.europa.eu/resource/authority/distribution-status/COMPLETED"
       }
     ],
     "http://www.w3.org/ns/dcat#accessURL": [

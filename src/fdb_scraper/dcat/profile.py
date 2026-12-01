@@ -25,6 +25,7 @@ POLITICAL_LEVEL = "http://dcat-ap.de/def/politicalGeocoding/Level/"
 # IANA's registry, where a media type is dereferenceable.
 MEDIA_TYPE = "https://www.iana.org/assignments/media-types/"
 
+ADMS = Namespace(NAMESPACES["adms"])
 DCAT = Namespace(NAMESPACES["dcat"])
 DCATAP = Namespace(NAMESPACES["dcatap"])
 DCATAPDE = Namespace(NAMESPACES["dcatapde"])

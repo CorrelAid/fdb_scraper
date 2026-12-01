@@ -59,6 +59,7 @@ from fdb_scraper.config import (
     VOCAB,
 )
 from fdb_scraper.dcat.profile import (
+    ADMS,
     DCAT,
     DCATAP,
     DCATAPDE,
@@ -203,6 +204,11 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
             dist,
             DCATAP.availability,
             authority("planned-availability", AUTHORITY_CODES["availability"]),
+        ))
+        g.add((
+            dist,
+            ADMS.status,
+            authority("distribution-status", AUTHORITY_CODES["distribution_status"]),
         ))
         g.add((dist, DCT.modified, Literal(modified, datatype=XSD.dateTime)))
         if spec["conforms_to"]:

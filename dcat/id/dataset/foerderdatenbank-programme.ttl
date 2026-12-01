@@ -1,3 +1,4 @@
+PREFIX adms: <http://www.w3.org/ns/adms#>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
 PREFIX dcatap: <http://data.europa.eu/r5r/>
 PREFIX dcatapde: <http://dcat-ap.de/def/dcatde/>
@@ -10,7 +11,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme>
     a dcat:Dataset ;
-    dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE> ;
+    dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/STABLE> ;
     dcatapde:politicalGeocodingLevelURI
         <http://dcat-ap.de/def/politicalGeocoding/Level/federal> ,
         <http://dcat-ap.de/def/politicalGeocoding/Level/state> ;
@@ -92,7 +93,7 @@ One column is model-produced and not part of the source: ``keywords_extracted`` 
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv>
     a dcat:Distribution ;
-    dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/AVAILABLE> ;
+    dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/STABLE> ;
     dcatapde:licenseAttributionByText "Bundesministerium für Wirtschaft und Energie"@de ;
     dct:conformsTo <https://fdb.cdl.correlaid.org/table-schema.json> ;
     dct:description "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert."@de ;
@@ -100,6 +101,7 @@ One column is model-produced and not part of the source: ``keywords_extracted`` 
     dct:license <http://dcat-ap.de/def/licenses/cc-by-nd/4.0> ;
     dct:modified "2026-08-30T00:00:00+00:00"^^xsd:dateTime ;
     dct:title "Förderprogramme als CSV-Datei"@de ;
+    adms:status <http://publications.europa.eu/resource/authority/distribution-status/COMPLETED> ;
     dcat:accessURL <https://fdb.cdl.correlaid.org/data/programme.csv> ;
     dcat:downloadURL <https://fdb.cdl.correlaid.org/data/programme.csv> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;

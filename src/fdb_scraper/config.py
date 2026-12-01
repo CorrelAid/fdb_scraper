@@ -313,12 +313,12 @@ Grundlage ist der XML-Programmexport der Förderdatenbank.
 
 Der Export beinhaltet immer nur den heutigen Stand. Dieser Datensatz führt daher eine \
 Historie: jedes Programm trägt, wann es zuerst erfasst wurde \
-(``on_website_from``), wann sich sein Inhalt zuletzt geändert hat \
-(``dct:modified``), alle bisherigen Änderungszeitpunkte \
-(``previous_update_dates``) und wann es den Export verlassen hat \
-(``on_website_to``). Programme, die aus der Förderdatenbank \
+(on_website_from), wann sich sein Inhalt zuletzt geändert hat \
+(dct:modified), alle bisherigen Änderungszeitpunkte \
+(previous_update_dates) und wann es den Export verlassen hat \
+(on_website_to). Programme, die aus der Förderdatenbank \
 verschwinden, bleiben mit ihrem letzten bekannten Inhalt und \
-``absent = true`` enthalten. Der Datensatz umfasst damit mehr Programme als \
+absent = true enthalten. Der Datensatz umfasst damit mehr Programme als \
 der Export und wächst über die Zeit.
 
 Diese Historie wird wöchentlich erhoben und als ISO-Kalenderwoche \
@@ -330,16 +330,16 @@ ausschließlich die planmäßigen wöchentlichen Läufe: ein zusätzlicher Lauf 
 zwischendurch fließt nicht in die veröffentlichte Historie ein, damit jede \
 Angabe dieselbe Bedeutung hat.
 
-Eine Spalte ist modellbasiert und nicht Teil der Quelle: ``keywords_extracted`` \
+Eine Spalte ist modellbasiert und nicht Teil der Quelle: keywords_extracted \
 enthält die Stichwörter, die ein finetuned Sprachmodell aus der \
-Rohspalte ``keywords`` herausliest. Upstream sind sie durch Leerzeichen \
+Rohspalte keywords herausliest. Upstream sind sie durch Leerzeichen \
 verbunden und in {_de(METRICS["no_separator_pct"])} % der Fälle nicht trennbar. \
 Jedes Stichwort ist \
 nachweislich ein zusammenhängender Abschnitt des Originalstrings, geprüft bei \
 jeder Veröffentlichung; die Grenzziehung selbst ist eine Modellentscheidung \
-(F1 {_de(METRICS["f1"])} auf einer Handstichprobe). ``keywords`` bleibt unverändert daneben \
-stehen. Das Tabellenschema kennzeichnet jede Spalte mit ``fdb:origin`` als \
-``upstream``, ``derived`` oder ``inferred``.\
+(F1 {_de(METRICS["f1"])} auf einer Handstichprobe). keywords bleibt unverändert daneben \
+stehen. Das Tabellenschema kennzeichnet jede Spalte mit fdb:origin als \
+upstream, derived oder inferred.\
 """
 
 # Manual translation of DESCRIPTION_DE, paragraph for paragraph. Keep in lockstep:
@@ -357,11 +357,11 @@ The basis is the Förderdatenbank's XML programme export.
 
 The export only ever contains today's state. This dataset therefore maintains \
 a history: each programme carries when it was first recorded \
-(``on_website_from``), when its content last changed (``dct:modified``), \
-all previous change timestamps (``previous_update_dates``) and when it left \
-the export (``on_website_to``). Programmes that disappear from the \
+(on_website_from), when its content last changed (dct:modified), \
+all previous change timestamps (previous_update_dates) and when it left \
+the export (on_website_to). Programmes that disappear from the \
 Förderdatenbank are retained with their last known content and \
-``absent = true``. The dataset thus covers more programmes than the \
+absent = true. The dataset thus covers more programmes than the \
 export and grows over time.
 
 This history is observed weekly and stated as an ISO week (e.g. 2026-W34). A \
@@ -371,14 +371,14 @@ timestamp would claim a precision the source does not support. Only the \
 scheduled weekly runs are used: an extra run in between does not enter the \
 published history, so that every value carries the same meaning.
 
-One column is model-produced and not part of the source: ``keywords_extracted`` \
-holds the keywords a finetuned language model reads out of the raw ``keywords`` \
+One column is model-produced and not part of the source: keywords_extracted \
+holds the keywords a finetuned language model reads out of the raw keywords \
 column. Upstream they are joined with spaces and carry no separator at all in \
 {METRICS["no_separator_pct"]}% of cases. Every keyword is verifiably a \
 contiguous span of the original string, checked on every publish; where the \
 boundaries fall is the model's judgement (F1 {METRICS["f1"]} on a hand-labelled \
-sample). ``keywords`` is published unchanged beside it. The table schema marks \
-every column with ``fdb:origin`` as ``upstream``, ``derived`` or ``inferred``.\
+sample). keywords is published unchanged beside it. The table schema marks \
+every column with fdb:origin as upstream, derived or inferred.\
 """
 
 DESCRIPTION = {"de": DESCRIPTION_DE, "en": DESCRIPTION_EN}

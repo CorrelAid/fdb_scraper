@@ -387,12 +387,22 @@ every column with fdb:origin as upstream, derived or inferred.\
 
 DESCRIPTION = {"de": DESCRIPTION_DE, "en": DESCRIPTION_EN}
 
-KEYWORDS_DE = (
-    "Förderung",
-    "Förderprogramme",
-    "Förderdatenbank",
-    "Fördermittel",
-)
+# One tuple per language, in the same order, so each English keyword is the
+# translation of the German one beside it.
+KEYWORDS = {
+    "de": (
+        "Förderung",
+        "Förderprogramme",
+        "Förderdatenbank",
+        "Fördermittel",
+    ),
+    "en": (
+        "funding",
+        "funding programmes",
+        "funding database",
+        "grants",
+    ),
+}
 
 # --- Which controlled values this dataset claims -----------------------------
 #
@@ -422,7 +432,10 @@ DISTRIBUTIONS = (
     {
         "slug": "csv",
         "file": "programme.csv",
-        "title_de": "Förderprogramme als CSV-Datei",
+        "title": {
+            "de": "Förderprogramme als CSV-Datei",
+            "en": "Funding programmes as a CSV file",
+        },
         "desc_de": "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, "
         "Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert.",
         "file_type": "CSV",

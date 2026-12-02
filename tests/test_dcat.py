@@ -353,7 +353,7 @@ def test_each_body_is_identified_by_the_uri_its_own_website_publishes(
         said = set(published.predicate_objects(agent))
         assert said == {
             (RDF.type, FOAF.Agent),
-            (FOAF.name, Literal(name, lang="de")),
+            (FOAF.name, Literal(name)),
             (OWL.sameAs, URIRef(wikidata)),
         }, f"more than an identity is restated about {agent}: {said}"
 

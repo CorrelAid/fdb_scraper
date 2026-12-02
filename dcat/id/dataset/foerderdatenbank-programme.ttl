@@ -43,6 +43,7 @@ This history is observed weekly and stated as an ISO week (e.g. 2026-W34). A run
 One column is model-produced and not part of the source: keywords_extracted holds the keywords a finetuned language model reads out of the raw keywords column. Upstream they are joined with spaces and carry no separator at all in 87.7% of cases. Every keyword is verifiably a contiguous span of the original string, checked on every publish; where the boundaries fall is the model's judgement (F1 0.967 on a hand-labelled sample). keywords is published unchanged beside it. The table schema marks every column with fdb:origin as upstream, derived or inferred."""@en ;
     dct:identifier "foerderdatenbank-programme" ;
     dct:language <http://publications.europa.eu/resource/authority/language/DEU> ;
+    dct:license <http://dcat-ap.de/def/licenses/cc-by-nd/4.0> ;
     dct:modified "2026-08-30T00:00:00+00:00"^^xsd:dateTime ;
     dct:publisher <https://civic-data.de/#organization> ;
     dct:rightsHolder <http://www.wikidata.org/entity/Q488589> ;
@@ -55,7 +56,11 @@ One column is model-produced and not part of the source: keywords_extracted hold
         "Förderdatenbank"@de ,
         "Fördermittel"@de ,
         "Förderprogramme"@de ,
-        "Förderung"@de ;
+        "Förderung"@de ,
+        "funding"@en ,
+        "funding database"@en ,
+        "funding programmes"@en ,
+        "grants"@en ;
     dcat:landingPage <https://github.com/CorrelAid/fdb_scraper> ;
     dcat:theme
         <http://publications.europa.eu/resource/authority/data-theme/ECON> ,
@@ -73,7 +78,7 @@ One column is model-produced and not part of the source: keywords_extracted hold
 <https://civic-data.de/#organization>
     a foaf:Agent ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
-    foaf:name "Civic Data Lab"@de ;
+    foaf:name "Civic Data Lab" ;
 .
 
 <https://civic-data.de/id/contact>
@@ -88,7 +93,7 @@ One column is model-produced and not part of the source: keywords_extracted hold
 <https://correlaid.org/#organization>
     a foaf:Agent ;
     owl:sameAs <http://www.wikidata.org/entity/Q131764066> ;
-    foaf:name "CorrelAid e.V."@de ;
+    foaf:name "CorrelAid e.V." ;
 .
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv>
@@ -100,11 +105,13 @@ One column is model-produced and not part of the source: keywords_extracted hold
     dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
     dct:license <http://dcat-ap.de/def/licenses/cc-by-nd/4.0> ;
     dct:modified "2026-08-30T00:00:00+00:00"^^xsd:dateTime ;
-    dct:title "Förderprogramme als CSV-Datei"@de ;
+    dct:title
+        "Förderprogramme als CSV-Datei"@de ,
+        "Funding programmes as a CSV file"@en ;
     adms:status <http://publications.europa.eu/resource/authority/distribution-status/COMPLETED> ;
     dcat:accessURL <https://fdb.cdl.correlaid.org/data/programme.csv> ;
     dcat:downloadURL <https://fdb.cdl.correlaid.org/data/programme.csv> ;
-    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> ;
+    dcat:mediaType <http://www.iana.org/assignments/media-types/text/csv> ;
 .
 
 <https://www.foerderdatenbank.de/>

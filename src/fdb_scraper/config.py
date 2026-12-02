@@ -265,6 +265,10 @@ PUBLISHER = {
     "homepage": "https://civic-data.de/",
     "email": "mailto:mail@civic-data.de",
     "wikidata": "http://www.wikidata.org/entity/Q136186131",
+    # The CDL's shared contact point, which every CDL dataset references, so a
+    # catalogue merging them holds one contact. It dereferences to its vCard.
+    "contact": "https://civic-data.de/id/contact",
+    "contact_page": "https://civic-data.de/kontakt/",
 }
 
 CREATOR = {

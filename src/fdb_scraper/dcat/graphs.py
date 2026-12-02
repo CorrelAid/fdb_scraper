@@ -103,10 +103,9 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
     publisher = URIRef(PUBLISHER["uri"])
     creator = URIRef(CREATOR["uri"])
     rights_holder = URIRef(RIGHTS_HOLDER["uri"])
-    # The contact point is this dataset's, not the organisation's, so it hangs
-    # off the dataset URI: the fragment dereferences to the document that
-    # describes it, which no agent URI minted under BASE would.
-    contact = URIRef(f"{DATASET}#contact")
+    # The Civic Data Lab's shared contact point, the same IRI in every CDL
+    # dataset, so catalogues merging them see one contact.
+    contact = URIRef(PUBLISHER["contact"])
 
     # Name and Wikidata item only, for each of the two. A harvester needs a label
     # to show, and the sameAs is what lets a catalogue holding the Wikidata
@@ -127,12 +126,14 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
 
     # DCAT-AP requires a vcard:Kind. Organization is a subclass of it, but the
     # shapes check the asserted type, so state both rather than rely on a
-    # validator having the vCard ontology loaded.
+    # validator having the vCard ontology loaded. Name, mailbox and contact page
+    # are repeated from the IRI's own description, because harvesters show what
+    # is in the document and do not dereference it.
     g.add((contact, RDF.type, VCARD.Kind))
     g.add((contact, RDF.type, VCARD.Organization))
     g.add((contact, VCARD.fn, Literal(PUBLISHER["name"], lang="de")))
     g.add((contact, VCARD.hasEmail, URIRef(PUBLISHER["email"])))
-    g.add((contact, VCARD.hasURL, URIRef(PUBLISHER["homepage"])))
+    g.add((contact, VCARD.hasURL, URIRef(PUBLISHER["contact_page"])))
 
     g.add((dataset, RDF.type, DCAT.Dataset))
     g.add((dataset, DCT.identifier, Literal(DATASET_ID)))

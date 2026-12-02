@@ -34,6 +34,29 @@
     ]
   },
   {
+    "@id": "https://civic-data.de/id/contact",
+    "@type": [
+      "http://www.w3.org/2006/vcard/ns#Kind",
+      "http://www.w3.org/2006/vcard/ns#Organization"
+    ],
+    "http://www.w3.org/2006/vcard/ns#fn": [
+      {
+        "@language": "de",
+        "@value": "Civic Data Lab"
+      }
+    ],
+    "http://www.w3.org/2006/vcard/ns#hasEmail": [
+      {
+        "@id": "mailto:mail@civic-data.de"
+      }
+    ],
+    "http://www.w3.org/2006/vcard/ns#hasURL": [
+      {
+        "@id": "https://civic-data.de/kontakt/"
+      }
+    ]
+  },
+  {
     "@id": "https://correlaid.org/#organization",
     "@type": [
       "http://xmlns.com/foaf/0.1/Agent"
@@ -136,7 +159,7 @@
     ],
     "http://www.w3.org/ns/dcat#contactPoint": [
       {
-        "@id": "https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme#contact"
+        "@id": "https://civic-data.de/id/contact"
       }
     ],
     "http://www.w3.org/ns/dcat#distribution": [
@@ -183,29 +206,6 @@
     "http://xmlns.com/foaf/0.1/page": [
       {
         "@id": "https://www.foerderdatenbank.de/"
-      }
-    ]
-  },
-  {
-    "@id": "https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme#contact",
-    "@type": [
-      "http://www.w3.org/2006/vcard/ns#Kind",
-      "http://www.w3.org/2006/vcard/ns#Organization"
-    ],
-    "http://www.w3.org/2006/vcard/ns#fn": [
-      {
-        "@language": "de",
-        "@value": "Civic Data Lab"
-      }
-    ],
-    "http://www.w3.org/2006/vcard/ns#hasEmail": [
-      {
-        "@id": "mailto:mail@civic-data.de"
-      }
-    ],
-    "http://www.w3.org/2006/vcard/ns#hasURL": [
-      {
-        "@id": "https://civic-data.de/"
       }
     ]
   },

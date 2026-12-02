@@ -49,7 +49,7 @@ One column is model-produced and not part of the source: keywords_extracted hold
     dct:title
         "Förderprogramme aus der Förderdatenbank des Bundes"@de ,
         "Funding Programmes from the German funding database"@en ;
-    dcat:contactPoint <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme#contact> ;
+    dcat:contactPoint <https://civic-data.de/id/contact> ;
     dcat:distribution <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv> ;
     dcat:keyword
         "Förderdatenbank"@de ,
@@ -76,19 +76,19 @@ One column is model-produced and not part of the source: keywords_extracted hold
     foaf:name "Civic Data Lab"@de ;
 .
 
-<https://correlaid.org/#organization>
-    a foaf:Agent ;
-    owl:sameAs <http://www.wikidata.org/entity/Q131764066> ;
-    foaf:name "CorrelAid e.V."@de ;
-.
-
-<https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme#contact>
+<https://civic-data.de/id/contact>
     a
         vcard:Kind ,
         vcard:Organization ;
     vcard:fn "Civic Data Lab"@de ;
     vcard:hasEmail <mailto:mail@civic-data.de> ;
-    vcard:hasURL <https://civic-data.de/> ;
+    vcard:hasURL <https://civic-data.de/kontakt/> ;
+.
+
+<https://correlaid.org/#organization>
+    a foaf:Agent ;
+    owl:sameAs <http://www.wikidata.org/entity/Q131764066> ;
+    foaf:name "CorrelAid e.V."@de ;
 .
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv>

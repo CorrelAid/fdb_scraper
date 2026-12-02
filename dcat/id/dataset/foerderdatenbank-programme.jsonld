@@ -28,7 +28,6 @@
     ],
     "http://xmlns.com/foaf/0.1/name": [
       {
-        "@language": "de",
         "@value": "Civic Data Lab"
       }
     ]
@@ -68,7 +67,6 @@
     ],
     "http://xmlns.com/foaf/0.1/name": [
       {
-        "@language": "de",
         "@value": "CorrelAid e.V."
       }
     ]
@@ -131,6 +129,11 @@
         "@id": "http://publications.europa.eu/resource/authority/language/DEU"
       }
     ],
+    "http://purl.org/dc/terms/license": [
+      {
+        "@id": "http://dcat-ap.de/def/licenses/cc-by-nd/4.0"
+      }
+    ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
@@ -183,6 +186,22 @@
       {
         "@language": "de",
         "@value": "Förderung"
+      },
+      {
+        "@language": "en",
+        "@value": "funding database"
+      },
+      {
+        "@language": "en",
+        "@value": "funding programmes"
+      },
+      {
+        "@language": "en",
+        "@value": "funding"
+      },
+      {
+        "@language": "en",
+        "@value": "grants"
       }
     ],
     "http://www.w3.org/ns/dcat#landingPage": [
@@ -256,6 +275,10 @@
       {
         "@language": "de",
         "@value": "Förderprogramme als CSV-Datei"
+      },
+      {
+        "@language": "en",
+        "@value": "Funding programmes as a CSV file"
       }
     ],
     "http://www.w3.org/ns/adms#status": [
@@ -275,7 +298,7 @@
     ],
     "http://www.w3.org/ns/dcat#mediaType": [
       {
-        "@id": "https://www.iana.org/assignments/media-types/text/csv"
+        "@id": "http://www.iana.org/assignments/media-types/text/csv"
       }
     ]
   },

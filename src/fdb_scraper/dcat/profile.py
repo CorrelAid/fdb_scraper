@@ -22,8 +22,10 @@ AUTHORITY = "http://publications.europa.eu/resource/authority/"
 # a namespace of their own rather than a code list to resolve against.
 POLITICAL_LEVEL = "http://dcat-ap.de/def/politicalGeocoding/Level/"
 
-# IANA's registry, where a media type is dereferenceable.
-MEDIA_TYPE = "https://www.iana.org/assignments/media-types/"
+# IANA's registry, where a media type is dereferenceable. http, not https: that is
+# the form DCAT-AP's own examples and the EU portal use, so a catalogue comparing
+# IRIs sees the same media type ours and every other source's.
+MEDIA_TYPE = "http://www.iana.org/assignments/media-types/"
 
 ADMS = Namespace(NAMESPACES["adms"])
 DCAT = Namespace(NAMESPACES["dcat"])

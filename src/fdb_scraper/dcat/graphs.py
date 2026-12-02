@@ -38,7 +38,7 @@ from fdb_scraper.config import (
     DOWNLOAD_BASE,
     EXPORT_URL,
     INFERRED_COLUMNS,
-    KEYWORDS_DE,
+    KEYWORDS,
     LANDING_PAGE,
     LICENCE_URI,
     LICENSOR,
@@ -112,9 +112,13 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
     # identifier see that this is the same body; homepage and mailbox are stated
     # authoritatively at the IRI itself -- copied here they would be a second
     # version to go stale.
+    #
+    # The name is untagged: it is a proper name, the same in every language, and
+    # other sources in the catalogue state it untagged -- a language tag here
+    # would make it a different literal and the merged node would carry two names.
     for agent, who in ((publisher, PUBLISHER), (creator, CREATOR)):
         g.add((agent, RDF.type, FOAF.Agent))
-        g.add((agent, FOAF.name, Literal(who["name"], lang="de")))
+        g.add((agent, FOAF.name, Literal(who["name"])))
         g.add((agent, OWL.sameAs, URIRef(who["wikidata"])))
 
     # The rights holder is already a Wikidata node, so there is no second
@@ -176,8 +180,9 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
         g.add((dataset, DCATAPDE.politicalGeocodingLevelURI, URIRef(POLITICAL_LEVEL + level)))
     for theme in AUTHORITY_CODES["themes"]:
         g.add((dataset, DCAT.theme, authority("data-theme", theme)))
-    for kw in KEYWORDS_DE:
-        g.add((dataset, DCAT.keyword, Literal(kw, lang="de")))
+    for lang, keywords in KEYWORDS.items():
+        for kw in keywords:
+            g.add((dataset, DCAT.keyword, Literal(kw, lang=lang)))
     g.add((dataset, DCAT.landingPage, URIRef(LANDING_PAGE)))
     source_page = URIRef(SOURCE_HOMEPAGE)
     g.add((dataset, FOAF.page, source_page))
@@ -187,13 +192,18 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
     # hangs off the dataset as a conformance target and off the CSV
     # distribution as its concrete schema.
     g.add((dataset, DCT.conformsTo, URIRef(SCHEMA_URL)))
+    # The licence is the distribution's, stated on the dataset as well: there is
+    # one distribution and one licence, and catalogues that filter or display by
+    # licence read it from the dataset.
+    g.add((dataset, DCT.license, URIRef(LICENCE_URI)))
 
     for spec in DISTRIBUTIONS:
         dist = URIRef(f"{DATASET}/distribution/{spec['slug']}")
         url = URIRef(DOWNLOAD_BASE + spec["file"])
         g.add((dataset, DCAT.distribution, dist))
         g.add((dist, RDF.type, DCAT.Distribution))
-        g.add((dist, DCT["title"], Literal(spec["title_de"], lang="de")))
+        for lang, title in spec["title"].items():
+            g.add((dist, DCT["title"], Literal(title, lang=lang)))
         g.add((dist, DCT.description, Literal(spec["desc_de"], lang="de")))
         g.add((dist, DCAT.accessURL, url))
         g.add((dist, DCAT.downloadURL, url))

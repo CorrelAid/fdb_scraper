@@ -102,6 +102,7 @@ One column is model-produced and not part of the source: keywords_extracted hold
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme-temporal>
     a dct:PeriodOfTime ;
+    dcat:endDate "2026-08-30"^^xsd:date ;
     dcat:startDate "2026-08-03"^^xsd:date ;
 .
 

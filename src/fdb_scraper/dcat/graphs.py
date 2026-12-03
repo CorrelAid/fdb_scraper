@@ -37,9 +37,11 @@ from fdb_scraper.config import (
     DISTRIBUTIONS,
     DOWNLOAD_BASE,
     EXPORT_URL,
+    FIRST_HARVEST,
     INFERRED_COLUMNS,
     KEYWORDS,
     LANDING_PAGE,
+    LICENCE_TYPES,
     LICENCE_URI,
     LICENSOR,
     NAMESPACES,
@@ -120,6 +122,8 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
         g.add((agent, RDF.type, FOAF.Agent))
         g.add((agent, FOAF.name, Literal(who["name"])))
         g.add((agent, OWL.sameAs, URIRef(who["wikidata"])))
+        # What kind of body it is, as DCAT-AP recommends for every agent.
+        g.add((agent, DCT["type"], URIRef(who["type"])))
 
     # The rights holder is already a Wikidata node, so there is no second
     # identifier to link it to. dct:type carries what DCAT-AP.de can say about a
@@ -183,6 +187,14 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
     for lang, keywords in KEYWORDS.items():
         for kw in keywords:
             g.add((dataset, DCAT.keyword, Literal(kw, lang=lang)))
+    g.add((dataset, DCT.spatial, authority("country", AUTHORITY_CODES["spatial"])))
+    # Open-ended: the period starts with the first load and runs on as long as
+    # the weekly loads do, so there is no endDate to state. A stable IRI rather
+    # than a blank node, so regenerating the document names the same node.
+    temporal = URIRef(f"{DATASET}-temporal")
+    g.add((dataset, DCT.temporal, temporal))
+    g.add((temporal, RDF.type, DCT.PeriodOfTime))
+    g.add((temporal, DCAT.startDate, Literal(FIRST_HARVEST, datatype=XSD.date)))
     g.add((dataset, DCAT.landingPage, URIRef(LANDING_PAGE)))
     source_page = URIRef(SOURCE_HOMEPAGE)
     g.add((dataset, FOAF.page, source_page))
@@ -195,7 +207,13 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
     # The licence is the distribution's, stated on the dataset as well: there is
     # one distribution and one licence, and catalogues that filter or display by
     # licence read it from the dataset.
-    g.add((dataset, DCT.license, URIRef(LICENCE_URI)))
+    licence = URIRef(LICENCE_URI)
+    g.add((dataset, DCT.license, licence))
+    # The licence IRI is DCAT-AP.de's, but what it permits is stated here too:
+    # a harvester reads this one graph and does not dereference the licence list.
+    g.add((licence, RDF.type, DCT.LicenseDocument))
+    for kind in LICENCE_TYPES:
+        g.add((licence, DCT["type"], URIRef(kind)))
 
     for spec in DISTRIBUTIONS:
         dist = URIRef(f"{DATASET}/distribution/{spec['slug']}")
@@ -204,7 +222,8 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
         g.add((dist, RDF.type, DCAT.Distribution))
         for lang, title in spec["title"].items():
             g.add((dist, DCT["title"], Literal(title, lang=lang)))
-        g.add((dist, DCT.description, Literal(spec["desc_de"], lang="de")))
+        for lang, text in spec["description"].items():
+            g.add((dist, DCT.description, Literal(text, lang=lang)))
         g.add((dist, DCAT.accessURL, url))
         g.add((dist, DCAT.downloadURL, url))
         g.add((dist, DCT["format"], authority("file-type", spec["file_type"])))

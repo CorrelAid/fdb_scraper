@@ -47,6 +47,8 @@ One column is model-produced and not part of the source: keywords_extracted hold
     dct:modified "2026-08-30T00:00:00+00:00"^^xsd:dateTime ;
     dct:publisher <https://civic-data.de/#organization> ;
     dct:rightsHolder <http://www.wikidata.org/entity/Q488589> ;
+    dct:spatial <http://publications.europa.eu/resource/authority/country/DEU> ;
+    dct:temporal <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme-temporal> ;
     dct:title
         "Förderprogramme aus der Förderdatenbank des Bundes"@de ,
         "Funding Programmes from the German funding database"@en ;
@@ -77,6 +79,7 @@ One column is model-produced and not part of the source: keywords_extracted hold
 
 <https://civic-data.de/#organization>
     a foaf:Agent ;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation> ;
     owl:sameAs <http://www.wikidata.org/entity/Q136186131> ;
     foaf:name "Civic Data Lab" ;
 .
@@ -92,8 +95,14 @@ One column is model-produced and not part of the source: keywords_extracted hold
 
 <https://correlaid.org/#organization>
     a foaf:Agent ;
+    dct:type <http://purl.org/adms/publishertype/NonProfitOrganisation> ;
     owl:sameAs <http://www.wikidata.org/entity/Q131764066> ;
     foaf:name "CorrelAid e.V." ;
+.
+
+<https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme-temporal>
+    a dct:PeriodOfTime ;
+    dcat:startDate "2026-08-03"^^xsd:date ;
 .
 
 <https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv>
@@ -101,7 +110,9 @@ One column is model-produced and not part of the source: keywords_extracted hold
     dcatap:availability <http://publications.europa.eu/resource/authority/planned-availability/STABLE> ;
     dcatapde:licenseAttributionByText "Bundesministerium für Wirtschaft und Energie"@de ;
     dct:conformsTo <https://fdb.cdl.correlaid.org/table-schema.json> ;
-    dct:description "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert."@de ;
+    dct:description
+        "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert."@de ,
+        "The complete table including historical entries. The linked table schema describes data types, required fields and patterns; list-valued columns hold JSON arrays as their cell value."@en ;
     dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
     dct:license <http://dcat-ap.de/def/licenses/cc-by-nd/4.0> ;
     dct:modified "2026-08-30T00:00:00+00:00"^^xsd:dateTime ;
@@ -116,4 +127,11 @@ One column is model-produced and not part of the source: keywords_extracted hold
 
 <https://www.foerderdatenbank.de/>
     a foaf:Document ;
+.
+
+<http://dcat-ap.de/def/licenses/cc-by-nd/4.0>
+    a dct:LicenseDocument ;
+    dct:type
+        <http://purl.org/adms/licencetype/Attribution> ,
+        <http://purl.org/adms/licencetype/NoDerivativeWork> ;
 .

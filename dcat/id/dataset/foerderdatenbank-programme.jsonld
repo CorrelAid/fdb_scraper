@@ -267,6 +267,12 @@
     "@type": [
       "http://purl.org/dc/terms/PeriodOfTime"
     ],
+    "http://www.w3.org/ns/dcat#endDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-08-30"
+      }
+    ],
     "http://www.w3.org/ns/dcat#startDate": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",

@@ -380,6 +380,7 @@ def test_every_node_carries_the_dcat_ap_recommended_properties(published: Graph)
             DCTERMS["format"], DCTERMS.license,
         ),
         FOAF.Agent: (DCTERMS.type,),
+        DCTERMS.PeriodOfTime: (DCAT.startDate, DCAT.endDate),
         DCTERMS.LicenseDocument: (DCTERMS.type,),
     }
     missing = [
@@ -395,13 +396,16 @@ def test_every_node_carries_the_dcat_ap_recommended_properties(published: Graph)
     assert set(published.objects(dataset, DCTERMS.spatial)) == {
         URIRef("http://publications.europa.eu/resource/authority/country/DEU")
     }
-    # Open-ended: the first load starts it, and the weekly loads keep it running.
+    # From the first load to the load that produced the document.
     (period,) = published.objects(dataset, DCTERMS.temporal)
     assert (period, RDF.type, DCTERMS.PeriodOfTime) in published
     assert set(published.objects(period, DCAT.startDate)) == {
         Literal("2026-08-03", datatype=XSD.date)
     }
-    assert (period, DCAT.endDate, None) not in published
+    (modified,) = published.objects(dataset, DCTERMS.modified)
+    assert set(published.objects(period, DCAT.endDate)) == {
+        Literal(modified.toPython().date(), datatype=XSD.date)
+    }
 
     licence = URIRef("http://dcat-ap.de/def/licenses/cc-by-nd/4.0")
     assert (dataset, DCTERMS.license, licence) in published

@@ -188,13 +188,15 @@ def build_dataset(modified: datetime, sizes: dict[str, int]) -> Graph:
         for kw in keywords:
             g.add((dataset, DCAT.keyword, Literal(kw, lang=lang)))
     g.add((dataset, DCT.spatial, authority("country", AUTHORITY_CODES["spatial"])))
-    # Open-ended: the period starts with the first load and runs on as long as
-    # the weekly loads do, so there is no endDate to state. A stable IRI rather
-    # than a blank node, so regenerating the document names the same node.
+    # The period starts with the first load and ends with the load that
+    # produced this document: the data shows the programmes as of that load.
+    # DCAT-AP recommends both dates. A stable IRI rather than a blank node, so
+    # regenerating the document names the same node.
     temporal = URIRef(f"{DATASET}-temporal")
     g.add((dataset, DCT.temporal, temporal))
     g.add((temporal, RDF.type, DCT.PeriodOfTime))
     g.add((temporal, DCAT.startDate, Literal(FIRST_HARVEST, datatype=XSD.date)))
+    g.add((temporal, DCAT.endDate, Literal(modified.date(), datatype=XSD.date)))
     g.add((dataset, DCAT.landingPage, URIRef(LANDING_PAGE)))
     source_page = URIRef(SOURCE_HOMEPAGE)
     g.add((dataset, FOAF.page, source_page))

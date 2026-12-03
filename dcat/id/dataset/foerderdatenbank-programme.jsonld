@@ -1,5 +1,19 @@
 [
   {
+    "@id": "http://dcat-ap.de/def/licenses/cc-by-nd/4.0",
+    "@type": [
+      "http://purl.org/dc/terms/LicenseDocument"
+    ],
+    "http://purl.org/dc/terms/type": [
+      {
+        "@id": "http://purl.org/adms/licencetype/Attribution"
+      },
+      {
+        "@id": "http://purl.org/adms/licencetype/NoDerivativeWork"
+      }
+    ]
+  },
+  {
     "@id": "http://www.wikidata.org/entity/Q488589",
     "@type": [
       "http://xmlns.com/foaf/0.1/Agent"
@@ -20,6 +34,11 @@
     "@id": "https://civic-data.de/#organization",
     "@type": [
       "http://xmlns.com/foaf/0.1/Agent"
+    ],
+    "http://purl.org/dc/terms/type": [
+      {
+        "@id": "http://purl.org/adms/publishertype/NonProfitOrganisation"
+      }
     ],
     "http://www.w3.org/2002/07/owl#sameAs": [
       {
@@ -59,6 +78,11 @@
     "@id": "https://correlaid.org/#organization",
     "@type": [
       "http://xmlns.com/foaf/0.1/Agent"
+    ],
+    "http://purl.org/dc/terms/type": [
+      {
+        "@id": "http://purl.org/adms/publishertype/NonProfitOrganisation"
+      }
     ],
     "http://www.w3.org/2002/07/owl#sameAs": [
       {
@@ -150,6 +174,16 @@
         "@id": "http://www.wikidata.org/entity/Q488589"
       }
     ],
+    "http://purl.org/dc/terms/spatial": [
+      {
+        "@id": "http://publications.europa.eu/resource/authority/country/DEU"
+      }
+    ],
+    "http://purl.org/dc/terms/temporal": [
+      {
+        "@id": "https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme-temporal"
+      }
+    ],
     "http://purl.org/dc/terms/title": [
       {
         "@language": "de",
@@ -229,6 +263,18 @@
     ]
   },
   {
+    "@id": "https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme-temporal",
+    "@type": [
+      "http://purl.org/dc/terms/PeriodOfTime"
+    ],
+    "http://www.w3.org/ns/dcat#startDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2026-08-03"
+      }
+    ]
+  },
+  {
     "@id": "https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme/distribution/csv",
     "@type": [
       "http://www.w3.org/ns/dcat#Distribution"
@@ -253,6 +299,10 @@
       {
         "@language": "de",
         "@value": "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert."
+      },
+      {
+        "@language": "en",
+        "@value": "The complete table including historical entries. The linked table schema describes data types, required fields and patterns; list-valued columns hold JSON arrays as their cell value."
       }
     ],
     "http://purl.org/dc/terms/format": [

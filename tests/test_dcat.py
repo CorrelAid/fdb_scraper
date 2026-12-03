@@ -28,7 +28,7 @@ import polars as pl
 import pytest
 from pyshacl import validate
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SH, SKOS
+from rdflib.namespace import DCAT, DCTERMS, FOAF, OWL, RDF, RDFS, SH, SKOS, XSD
 
 from fdb_scraper.schema import PUBLISHED_FIELDS
 from fdb_scraper.config import PIVOTS, VOCAB
@@ -289,8 +289,9 @@ def test_the_dataset_document_is_self_contained(published: Graph) -> None:
     publisher and the portal shows a blank field.
 
     Only our own identifiers are required to be described: the EU authority IRIs
-    and the licence URIs are somebody else's to publish, and restating them here
-    would assert authority over another namespace.
+    and the licence URIs are somebody else's to publish. The licence carries only
+    its class and ADMS licence types here, which DCAT-AP recommends and a
+    harvester cannot fetch on its own.
     """
     dataset = URIRef(DATASET)
     assert (dataset, RDF.type, DCAT.Dataset) in published, "the dataset describes itself"
@@ -344,7 +345,8 @@ def test_each_body_is_identified_by_the_uri_its_own_website_publishes(
     # document, and the Wikidata item with it: a catalogue that knows a body by
     # its Q-number can only join the two if the link is stated. Everything else
     # about either body lives at its IRI, and a copy here would be a second
-    # version of it to go stale.
+    # version of it to go stale -- except its ADMS publisher type, which DCAT-AP
+    # recommends on every agent.
     identities = {
         lab: ("Civic Data Lab", "http://www.wikidata.org/entity/Q136186131"),
         correlaid: ("CorrelAid e.V.", "http://www.wikidata.org/entity/Q131764066"),
@@ -355,7 +357,63 @@ def test_each_body_is_identified_by_the_uri_its_own_website_publishes(
             (RDF.type, FOAF.Agent),
             (FOAF.name, Literal(name)),
             (OWL.sameAs, URIRef(wikidata)),
+            (DCTERMS.type, URIRef(NON_PROFIT)),
         }, f"more than an identity is restated about {agent}: {said}"
+
+
+NON_PROFIT = "http://purl.org/adms/publishertype/NonProfitOrganisation"
+
+
+def test_every_node_carries_the_dcat_ap_recommended_properties(published: Graph) -> None:
+    """DCAT-AP 3's recommended properties, on every node of each class we describe.
+
+    The aggregating catalogue enforces them, so a missing one is a merge failure
+    there rather than a cosmetic gap.
+    """
+    recommended = {
+        DCAT.Dataset: (
+            DCAT.contactPoint, DCAT.distribution, DCAT.keyword, DCTERMS.publisher,
+            DCTERMS.spatial, DCTERMS.temporal, DCAT.theme,
+        ),
+        DCAT.Distribution: (
+            URIRef("http://data.europa.eu/r5r/availability"), DCTERMS.description,
+            DCTERMS["format"], DCTERMS.license,
+        ),
+        FOAF.Agent: (DCTERMS.type,),
+        DCTERMS.LicenseDocument: (DCTERMS.type,),
+    }
+    missing = [
+        f"{node} ({cls.n3(published.namespace_manager)}) lacks {prop}"
+        for cls, props in recommended.items()
+        for node in published.subjects(RDF.type, cls)
+        for prop in props
+        if (node, prop, None) not in published
+    ]
+    assert not missing, "\n".join(missing)
+
+    dataset = URIRef(DATASET)
+    assert set(published.objects(dataset, DCTERMS.spatial)) == {
+        URIRef("http://publications.europa.eu/resource/authority/country/DEU")
+    }
+    # Open-ended: the first load starts it, and the weekly loads keep it running.
+    (period,) = published.objects(dataset, DCTERMS.temporal)
+    assert (period, RDF.type, DCTERMS.PeriodOfTime) in published
+    assert set(published.objects(period, DCAT.startDate)) == {
+        Literal("2026-08-03", datatype=XSD.date)
+    }
+    assert (period, DCAT.endDate, None) not in published
+
+    licence = URIRef("http://dcat-ap.de/def/licenses/cc-by-nd/4.0")
+    assert (dataset, DCTERMS.license, licence) in published
+    assert (licence, RDF.type, DCTERMS.LicenseDocument) in published
+    assert set(published.objects(licence, DCTERMS.type)) == {
+        URIRef("http://purl.org/adms/licencetype/Attribution"),
+        URIRef("http://purl.org/adms/licencetype/NoDerivativeWork"),
+    }
+
+    for dist in published.objects(dataset, DCAT.distribution):
+        langs = {d.language for d in published.objects(dist, DCTERMS.description)}
+        assert langs == {"de", "en"}, f"{dist} description languages: {langs}"
 
 
 def test_no_catalogue_is_published(published: Graph) -> None:

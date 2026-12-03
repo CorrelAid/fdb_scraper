@@ -125,6 +125,12 @@ LICENCE_LABEL = "CC BY-ND 4.0"
 LICENCE_DEED_URL = "https://creativecommons.org/licenses/by-nd/4.0/deed.de"
 # The same licence as DCAT-AP.de names it, for ``dct:license`` on the distribution.
 LICENCE_URI = "http://dcat-ap.de/def/licenses/cc-by-nd/4.0"
+# What the licence permits, as ADMS licence types, so a catalogue can tell CC BY-ND
+# apart from other licences without knowing the DCAT-AP.de licence list.
+LICENCE_TYPES = (
+    "http://purl.org/adms/licencetype/Attribution",
+    "http://purl.org/adms/licencetype/NoDerivativeWork",
+)
 
 
 # =============================================================================
@@ -269,12 +275,14 @@ PUBLISHER = {
     # catalogue merging them holds one contact. It dereferences to its vCard.
     "contact": "https://civic-data.de/id/contact",
     "contact_page": "https://civic-data.de/kontakt/",
+    "type": "http://purl.org/adms/publishertype/NonProfitOrganisation",
 }
 
 CREATOR = {
     "uri": "https://correlaid.org/#organization",
     "name": "CorrelAid e.V.",
     "wikidata": "http://www.wikidata.org/entity/Q131764066",
+    "type": "http://purl.org/adms/publishertype/NonProfitOrganisation",
 }
 
 # The ministry that holds the rights in the source texts -- LICENSOR above is the
@@ -417,7 +425,14 @@ AUTHORITY_CODES = {
     "availability": "STABLE",
     "distribution_status": "COMPLETED",
     "themes": ("ECON", "GOVE"),
+    "spatial": "DEU",
 }
+
+# When this dataset begins: the date of the first load, which is the minimum of
+# ``first_scraped_at`` in the published table (2026-08-03T14:15Z, the load the
+# 2502 programmes already on the site carry). No end: the table is refetched every
+# week, so the period is open.
+FIRST_HARVEST = "2026-08-03"
 
 # DCAT-AP.de's own levels, which are not an EU authority vocabulary and so carry
 # their own namespace. Both are claimed because funding programmes are run by the
@@ -436,8 +451,12 @@ DISTRIBUTIONS = (
             "de": "Förderprogramme als CSV-Datei",
             "en": "Funding programmes as a CSV file",
         },
-        "desc_de": "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, "
-        "Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert.",
+        "description": {
+            "de": "Die vollständige Tabelle mit historischen Einträgen. Das verlinkte Tabellenschema beschreibt Datentypen, "
+            "Pflichtfelder und Muster; Spalten mit Listenwerten enthalten JSON-Arrays als Zellenwert.",
+            "en": "The complete table including historical entries. The linked table schema describes data types, "
+            "required fields and patterns; list-valued columns hold JSON arrays as their cell value.",
+        },
         "file_type": "CSV",
         "media_type": "text/csv",
         "conforms_to": SCHEMA_URL,
